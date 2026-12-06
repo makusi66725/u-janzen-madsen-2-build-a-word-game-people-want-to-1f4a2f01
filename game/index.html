@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROOTFORGE — Forge real words from ancient roots</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <h1>ROOTFORGE</h1>
+    <p>Forge real words from ancient roots</p>
+  </header>
+
+  <!-- Title / how-to-play screen -->
+  <section id="screen-title" class="overlay" aria-label="Title screen">
+    <h1>ROOTFORGE</h1>
+    <p class="tagline">Forge real words from ancient roots</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <p><strong>The twist:</strong> you don't spell words letter by letter — you forge
+      them from whole Greek and Latin roots. Each stone tile is one ancient root
+      with its meaning. Combine the meanings in your head, then combine the tiles.</p>
+      <ul>
+        <li>Click <strong>2 tiles</strong> (or <strong>3</strong> for an epic forge), then press <strong>Forge</strong>. If the roots make a real English word, it is forged: points, a longer streak, and the word with its definition joins the log. Used tiles are replaced.</li>
+        <li>A combination that is <strong>not a real word fizzles</strong>: your streak resets and the clock loses 5 seconds.</li>
+        <li><strong>90 seconds</strong> on the clock. Score = 10 × letters (+25 epic bonus) × streak multiplier, up to ×2.</li>
+        <li>Every <strong>5 words forged, the Heat rises</strong> and rarer roots are dealt. One <strong>Golden Root</strong> per game is worth double points.</li>
+        <li><strong>Hint</strong> (3 per game) reveals a meaning clue, e.g. “far + see”.</li>
+      </ul>
+      <p><strong>Controls:</strong> mouse — click tiles, then Forge. Keyboard — <strong>1–6</strong> select a tile, <strong>Enter</strong> forge, <strong>Backspace</strong> clear, <strong>H</strong> hint, <strong>R</strong> new game.</p>
+    </div>
+    <p class="best-line">Best score: <strong id="best-title">0</strong></p>
+    <button id="btn-start" class="action primary big-btn" type="button">⚒ Start Forging</button>
+    <button id="btn-resume" class="action big-btn hidden" type="button">Back to the Forge</button>
+  </section>
+
+  <!-- Play screen -->
+  <main id="screen-play" class="hidden" aria-label="Play screen">
+    <div class="dashboard" role="status">
+      <div class="stat"><span class="label">Score</span><span class="value" id="stat-score">0</span></div>
+      <div class="stat"><span class="label">Streak</span><span class="value" id="stat-streak">0</span></div>
+      <div class="stat"><span class="label">Heat</span><span class="value" id="stat-heat">Cold Forge · Lv 1</span></div>
+      <div class="stat"><span class="label">Sparks</span><span class="value" id="stat-sparks">✦✦✦</span></div>
+      <div class="stat"><span class="label">Time</span><span class="value" id="stat-timer">1:30</span></div>
+    </div>
+
+    <div id="tiles" class="tiles" role="group" aria-label="Root tiles"></div>
+
+    <div class="controls">
+      <button id="btn-forge" class="action primary" type="button">Forge ⚒</button>
+      <button id="btn-clear" class="action" type="button">Clear</button>
+      <button id="btn-hint" class="action" type="button">Hint (3)</button>
+      <button id="btn-howto" class="action" type="button">How to play</button>
+    </div>
+
+    <p id="message" class="message info" role="status"></p>
+    <p id="hint-clue" class="hint-clue"></p>
+
+    <section class="log-panel" aria-label="Forged words">
+      <h2>Forged Words</h2>
+      <ol id="forged-log"></ol>
+    </section>
+  </main>
+
+  <!-- Game-over screen -->
+  <section id="screen-over" class="overlay hidden" aria-label="Game over screen">
+    <h1>THE FORGE COOLS</h1>
+    <p class="tagline">Time is up — the roots return to the stone.</p>
+    <p class="final-stats">
+      Final score: <strong id="final-score">0</strong><br>
+      Words forged: <strong id="final-words">0</strong><br>
+      Best score: <strong id="best-over">0</strong>
+    </p>
+    <button id="btn-again" class="action primary big-btn" type="button">⚒ Play Again</button>
+  </section>
+
+  <footer class="foot">ROOTFORGE — an original word game. All roots, words and art are original.</footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
