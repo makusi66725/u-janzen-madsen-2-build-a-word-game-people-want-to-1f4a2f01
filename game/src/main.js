@@ -208,7 +208,10 @@ function onHint() {
 }
 
 function onGameOver() {
-  if (game.score > game.best) {
+  // Compare against the stored best, not game.best: engine endGame() already
+  // copies the score into game.best in memory, so comparing against it here
+  // would never save. The stored value is the source of truth.
+  if (game.score > readBest()) {
     game.best = game.score;
     saveBest(game.best);
   }
